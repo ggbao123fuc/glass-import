@@ -1,6 +1,6 @@
 # Glass
 
-A fast, content-first Markdown vault editor with a black + purple native UI, a linked-note graph, split panes, and first-class agent access. One small Rust binary; no Electron, no webview, no Node.
+A fast, content-first Markdown vault editor with a stark black + white native UI, a linked-note graph, split panes, and first-class agent access. One small Rust binary; no Electron, no webview, no Node.
 
 ```
 ◆ glass   demo   [Files] [+ Note]          saved   Split  Edit Read  Graph
@@ -14,10 +14,11 @@ A fast, content-first Markdown vault editor with a black + purple native UI, a l
 
 ## What you get
 
-- **Clean black + purple UI.** One 38 px top bar, a collapsible Files panel, and the page. The sidebar is hidden with `Ctrl+B`; the graph has no permanent chrome.
+- **Clean black + white UI.** Pure grayscale: black canvas, white ink, thin hairline dividers, no accent hue. One 38 px top bar, a collapsible Files panel, and the page. The sidebar is hidden with `Ctrl+B`; the graph has no permanent chrome.
 - **Edit and Read modes** per pane. Notes open in Read for a content-first view; `Ctrl+E` toggles to Edit. Read renders headings, emphasis, code, quotes, lists, task lists, rules, clickable wikilinks and backlinks.
 - **Tabs and side-by-side panes.** `Ctrl+\` splits. Each pane has its own tabs, mode and scroll position. `Shift+click` a file to open it in the other pane.
-- **A graph that stays readable.** Force-directed layout, folder-tinted purple palette, filter dimming, a **Local** view (active note + direct neighbors), hover details, click-to-open. Works for `[[wikilinks]]`, `[[Note|alias]]`, `[[Folder/Note]]`, and local `[text](Note.md)` links. Links in code are ignored. Clicking an unresolved link creates the note.
+- **A graph that stays readable.** Force-directed layout, folder-tinted grayscale palette, filter dimming, a **Local** view (active note + direct neighbors), hover details, click-to-open. Works for `[[wikilinks]]`, `[[Note|alias]]`, `[[Folder/Note]]`, and local `[text](Note.md)` links. Links in code are ignored. Clicking an unresolved link creates the note.
+- **Monochrome CLI.** Plain text, no ANSI colors or decoration, deterministic for pipes and agents.
 - **Agent-friendly by construction.** Every vault operation is available as a CLI command and as a stdio **MCP server** with six tools. Agents never need to script the GUI.
 - **Low-footprint.** Native GPU rendering with egui/glow. Only open notes live in memory; the rest are indexed as paths + mtimes.
 - **Safe saves.** Atomic temp-file + rename writes, auto-save while typing, save on tab close and window exit, and auto-reload when an agent edits a clean note on disk.

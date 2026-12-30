@@ -1,6 +1,6 @@
 # Glass
 
-A **fast, content-first** Markdown vault with a black + purple UI, wikilink graph, split panes, and an agent-friendly CLI + MCP server.
+A **fast, content-first** Markdown vault with a black + white UI, wikilink graph, split panes, and an agent-friendly CLI + MCP server.
 
 > Less chrome, more thinking. The editor is the page.
 

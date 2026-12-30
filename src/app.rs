@@ -895,7 +895,7 @@ impl GlassApp {
                             } else if hovered {
                                 TEXT
                             } else {
-                                Color32::from_rgb(198, 190, 214)
+                                Color32::from_rgb(200, 200, 200)
                             };
                             let title = elide(&note.title, 19);
                             ui.painter().text(
@@ -1235,7 +1235,7 @@ impl GlassApp {
             } else {
                 58
             };
-            let color = Color32::from_rgba_unmultiplied(150, 120, 245, alpha);
+            let color = Color32::from_rgba_unmultiplied(170, 170, 170, alpha);
             painter.line_segment(
                 [screen[u], screen[v]],
                 Stroke::new(if incident { 1.5 } else { 1.0 }, color),
@@ -1255,7 +1255,7 @@ impl GlassApp {
             let is_hover = hovered == Some(i);
             let base = shade_for(&n.path);
             let color = if !focus {
-                Color32::from_rgba_unmultiplied(90, 82, 112, 90)
+                Color32::from_rgba_unmultiplied(110, 110, 110, 90)
             } else if is_active || is_hover {
                 ACCENT_BRIGHT
             } else {
@@ -1265,7 +1265,7 @@ impl GlassApp {
                 painter.circle_filled(
                     pos,
                     r + 4.5,
-                    Color32::from_rgba_unmultiplied(139, 92, 246, 38),
+                    Color32::from_rgba_unmultiplied(255, 255, 255, 38),
                 );
             }
             painter.circle_filled(pos, r, color);
@@ -1282,7 +1282,7 @@ impl GlassApp {
                     if is_active || is_hover {
                         TEXT
                     } else {
-                        Color32::from_rgb(176, 166, 198)
+                        Color32::from_rgb(180, 180, 180)
                     },
                 );
             }
@@ -1385,7 +1385,7 @@ fn elide(s: &str, max_chars: usize) -> String {
     out
 }
 
-/// Folder-stable purple shade, so notes in the same area of the vault share a tint.
+/// Folder-stable gray shade, so notes in the same area of the vault share a tint.
 fn shade_for(path: &str) -> Color32 {
     let key = path.rsplit_once('/').map(|(d, _)| d).unwrap_or("");
     let mut h: u32 = 2166136261;
@@ -1394,11 +1394,11 @@ fn shade_for(path: &str) -> Color32 {
         h = h.wrapping_mul(16777619);
     }
     const PALETTE: [Color32; 5] = [
-        Color32::from_rgb(167, 139, 250),
-        Color32::from_rgb(139, 124, 246),
-        Color32::from_rgb(192, 132, 252),
-        Color32::from_rgb(129, 140, 248),
-        Color32::from_rgb(186, 160, 255),
+        Color32::from_rgb(238, 238, 238),
+        Color32::from_rgb(206, 206, 206),
+        Color32::from_rgb(172, 172, 172),
+        Color32::from_rgb(140, 140, 140),
+        Color32::from_rgb(112, 112, 112),
     ];
     PALETTE[(h as usize) % PALETTE.len()]
 }

@@ -1,20 +1,23 @@
-//! Shared black + purple visual language.
+//! Shared black + white visual language.
+//!
+//! Constant names are semantic slots (`ACCENT` = secondary ink, `ACCENT_BRIGHT`
+//! = emphasis) so components stay palette-agnostic; values are pure grayscale.
 
 use eframe::egui::{self, Color32, FontId, Stroke, TextStyle};
 
-pub const BG: Color32 = Color32::from_rgb(11, 10, 15);
-pub const BG_PANEL: Color32 = Color32::from_rgb(17, 15, 24);
-pub const BG_TAB: Color32 = Color32::from_rgb(14, 13, 20);
-pub const BG_ACTIVE: Color32 = Color32::from_rgb(40, 29, 68);
-pub const BG_HOVER: Color32 = Color32::from_rgb(27, 23, 39);
-pub const LINE: Color32 = Color32::from_rgb(32, 27, 46);
-pub const ACCENT: Color32 = Color32::from_rgb(167, 139, 250);
-pub const ACCENT_DIM: Color32 = Color32::from_rgb(124, 99, 200);
-pub const ACCENT_BRIGHT: Color32 = Color32::from_rgb(211, 197, 255);
-pub const TEXT: Color32 = Color32::from_rgb(232, 227, 242);
-pub const DIM: Color32 = Color32::from_rgb(140, 131, 160);
-pub const FAINT: Color32 = Color32::from_rgb(86, 79, 105);
-pub const CODE_BG: Color32 = Color32::from_rgb(22, 19, 33);
+pub const BG: Color32 = Color32::from_rgb(10, 10, 10);
+pub const BG_PANEL: Color32 = Color32::from_rgb(15, 15, 15);
+pub const BG_TAB: Color32 = Color32::from_rgb(12, 12, 12);
+pub const BG_ACTIVE: Color32 = Color32::from_rgb(36, 36, 36);
+pub const BG_HOVER: Color32 = Color32::from_rgb(23, 23, 23);
+pub const LINE: Color32 = Color32::from_rgb(38, 38, 38);
+pub const ACCENT: Color32 = Color32::from_rgb(162, 162, 162);
+pub const ACCENT_DIM: Color32 = Color32::from_rgb(112, 112, 112);
+pub const ACCENT_BRIGHT: Color32 = Color32::from_rgb(246, 246, 246);
+pub const TEXT: Color32 = Color32::from_rgb(232, 232, 232);
+pub const DIM: Color32 = Color32::from_rgb(150, 150, 150);
+pub const FAINT: Color32 = Color32::from_rgb(96, 96, 96);
+pub const CODE_BG: Color32 = Color32::from_rgb(19, 19, 19);
 
 /// Center a readable column and return whatever the inner closure returns.
 pub fn content_column<R>(
@@ -46,8 +49,8 @@ pub fn apply(ctx: &egui::Context) {
     v.window_fill = BG_PANEL;
     v.extreme_bg_color = BG_TAB;
     v.faint_bg_color = BG_HOVER;
-    v.hyperlink_color = ACCENT;
-    v.selection.bg_fill = Color32::from_rgb(62, 44, 106);
+    v.hyperlink_color = ACCENT_BRIGHT;
+    v.selection.bg_fill = Color32::from_rgb(72, 72, 72);
     v.selection.stroke = Stroke::new(1.0, ACCENT_BRIGHT);
     v.code.bg_color = CODE_BG;
     v.code.text_color = Some(ACCENT_BRIGHT);

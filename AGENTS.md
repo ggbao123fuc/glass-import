@@ -33,7 +33,7 @@ Manual smoke tests use the demo vault: `./target/release/glass --vault demo`.
 2. **Vault boundary.** `normalize_rel` must keep rejecting `..`, absolute-ish hidden segments, and hidden path components; hidden files/folders are not indexed. Writes must remain atomic (`save`).
 3. **No data loss.** Dirty buffers save on auto-save, tab close, window close and `on_exit`. If saving fails, keep the dirty buffer; never delete it.
 4. **Agents use the same core.** Any new vault operation should be callable from GUI, CLI and (where it makes sense) MCP, in that order of implementation.
-5. **Keep the UI quiet.** Black/purple palette only, no permanent extra bars or modal-first flows, sidebar hidden with one key, content column max ~900 px.
+5. **Keep the UI quiet.** Pure grayscale black/white palette only (no hue), no permanent extra bars or modal-first flows, sidebar hidden with one key, content column max ~900 px.
 6. **Dependency budget.** Ask whether std or an existing dependency can do it before adding a crate. No async runtime, web server, watcher crate, or CSS/JS assets.
 7. **Respect the release profile** (`opt-level = "z"`, LTO, strip). Re-measure binary size and RAM in `HANDOFF.md` after adding dependencies.
 

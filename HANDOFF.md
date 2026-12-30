@@ -9,8 +9,9 @@ Glass is a working, self-contained Rust Markdown vault editor: native egui/glow 
 Shipped in this session:
 
 - Core vault layer: scan, safe vault-relative paths, atomic save, wikilink + Markdown link extraction/resolution, backlinks, graph, fuzzy title search, line search.
-- GUI: black + purple theme, 38 px top bar, collapsible Files sidebar (236 px), 1–2 side-by-side panes with tabs, per-pane Read/Edit mode and scroll, auto-save (650 ms idle / 4 s continuous), disk polling (2 s), centered content column (860 px), rendered Markdown preview (headings, emphasis, code blocks, inline code, quotes, ordered/unordered/task lists, rules, links, backlinks), custom force-directed graph (All/Local, filter dimming, hover, click-to-open, folder tint).
-- Notes now open in **Read** mode by default (content-first); new notes (`+ Note`, `Ctrl+N`) open in Edit mode. Wikilinks render resolved as underlined bright purple and unresolved as plain accent purple (click creates the note). Adjacent text events are merged before wikilink detection so pulldown-cmark bracket splitting does not leak `[[...]]`.
+- Visual identity: pure black + white (grayscale) theme, including the graph (gray edges, grayscale folder shades, white selection ring) and preview headings/links; no accent hue anywhere. CLI output is plain monochrome text already (no ANSI codes).
+- GUI: pure black + white (grayscale) theme, 38 px top bar, collapsible Files sidebar (236 px), 1–2 side-by-side panes with tabs, per-pane Read/Edit mode and scroll, auto-save (650 ms idle / 4 s continuous), disk polling (2 s), centered content column (860 px), rendered Markdown preview (headings, emphasis, code blocks, inline code, quotes, ordered/unordered/task lists, rules, links, backlinks), custom force-directed graph (All/Local, filter dimming, hover, click-to-open, folder tint).
+- Notes now open in **Read** mode by default (content-first); new notes (`+ Note`, `Ctrl+N`) open in Edit mode. Wikilinks render resolved as underlined white and unresolved as plain gray (click creates the note). Adjacent text events are merged before wikilink detection so pulldown-cmark bracket splitting does not leak `[[...]]`.
 - CLI: `gui`, `open`, `list/ls`, `read/cat`, `write` (content/stdin/append), `new`, `search/grep`, `graph`, `links`, `backlinks`, `mcp`, `help`, `version`.
 - MCP stdio server: `list_notes`, `read_note`, `write_note`, `search_notes`, `get_links`, `get_graph`.
 - Docs: `README.md`, `AGENTS.md`, `docs/RESEARCH.md`, `demo/` vault (7 notes), screenshots in `docs/screenshots/` and `demo-screenshot.png`.
@@ -21,7 +22,7 @@ Shipped in this session:
 ```bash
 cargo fmt --check                         # clean
 cargo test                                # 6 unit (vault 4, preview 2) + 2 integration (tests/cli.rs): all pass
-cargo build --release                     # 35.5 s; target/release/glass = 5,769,736 bytes (5.6 MiB)
+cargo build --release                     # 35.4 s; target/release/glass = 5,769,720 bytes (5.6 MiB)
 ./target/release/glass --version          # glass 0.1.0
 ./target/release/glass --vault demo list | wc -l                 # 7
 ./target/release/glass --vault demo graph                        # 7 notes, 22 links, 1 unresolved
@@ -39,7 +40,7 @@ GLASS_SHOT=/tmp/opencode/gnote.ppm ./target/release/glass --vault demo open Grap
 python3 -c "from PIL import Image; Image.open('/tmp/opencode/shot.ppm').save('/tmp/opencode/shot.png')"
 ```
 
-Checked visually: default Read view (`Index`), Edit view, Graph, Split, unresolved wikilink (`Ideas`), unresolved-vs-resolved styling, backlinks list (`Graph`). Screenshots shipped: `docs/screenshots/read.png` (115 KB), `graph.png` (64 KB), `split.png` (187 KB), `demo-screenshot.png` (115 KB). Interactive mouse/keyboard behavior was not manually exercised because of the lock; it relies on existing egui wiring plus the passing CLI/MCP tests. UI changes should be re-checked with `GLASS_SHOT` once the session is unlocked.
+Checked visually: default Read view (`Index`), Edit view, Graph, Split, unresolved wikilink (`Ideas`), unresolved-vs-resolved styling, backlinks list (`Graph`). Screenshots shipped: `docs/screenshots/read.png` (102 KB), `graph.png` (59 KB), `split.png` (155 KB), `demo-screenshot.png` (102 KB). Interactive mouse/keyboard behavior was not manually exercised because of the lock; it relies on existing egui wiring plus the passing CLI/MCP tests. UI changes should be re-checked with `GLASS_SHOT` once the session is unlocked.
 
 ## Measured footprint
 
@@ -47,7 +48,7 @@ Environment: CachyOS/Arch, release profile (`opt-level="z"`, LTO, codegen-units=
 
 | Metric | Result |
 | --- | --- |
-| Release binary | 5,769,736 bytes (5.6 MiB) |
+| Release binary (monochrome build) | 5,769,720 bytes (5.6 MiB) |
 | GUI RSS, demo Read (idle 4 s) | 66.5 MB (HWM 67.7 MB) |
 | GUI RSS, demo Graph | 65.8 MB (HWM 67.3 MB) |
 | GUI RSS, 500-note vault, Graph | 67.3 MB (HWM 68.7 MB) |
@@ -69,7 +70,7 @@ Memory scales gently: +~1.5 MB for 500 indexed notes vs the 7-note demo.
 - Disk sync is a 2 s poll in `app.rs::poll_disk`, not an OS watcher. Clean open notes reload; a dirty buffer is never overwritten by external changes and its next save wins (no merge prompt).
 - Force layout is deterministic and runs up to 150/85/40 iterations for ≤400 nodes; above 400 nodes it falls back to a circle layout (no warning shown).
 - GUI needs a Wayland/X11 session with OpenGL; CLI and MCP run headless.
-- Single window, one vault per process, no encryption/sync/settings. Theme is fixed dark black/purple.
+- Single window, one vault per process, no encryption/sync/settings. Theme is fixed monochrome black/white; CLI output is plain text with no ANSI color.
 - Git repo is initialized on `main` with a local commit only. No GitHub/GitLab remote was pushed: `gh`/`glab` are not installed and no credentials are present.
 - `rustfmt` was installed via `rustup component add rustfmt` during this session; code is formatted.
 
