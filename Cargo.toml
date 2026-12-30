@@ -1,0 +1,22 @@
+[package]
+name = "glass"
+version = "0.1.0"
+edition = "2021"
+description = "A fast, content-first, agent-friendly Markdown vault editor"
+license = "MIT"
+
+[[bin]]
+name = "glass"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+pulldown-cmark = "0.13"
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

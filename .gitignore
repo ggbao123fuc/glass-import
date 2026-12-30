@@ -1,0 +1,5 @@
+/target
+*.tmp
+.glass-tmp-*
+
+/target-shot
